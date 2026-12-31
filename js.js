@@ -48,27 +48,50 @@ $(document).ready(function(){
         loop: true
     });
 
-    // owl carousel script
-    $('.carousel').owlCarousel({
-        strings: ["Game Developer", "Website Maker", "Designer", "Talented Coder"],
-        margin: 20,
-        loop: true,
-        autoplay: true,
-        autoplayTimeOut: 2000,
-        autoplayHoverPause: true,
-        responsive: {
-            0:{
-                items: 1,
-                nav: false
-            },
-            600:{
-                items: 2,
-                nav: false
-            },
-            1000:{
-                items: 3,
-                nav: false
+    // owl carousel script (guarded if grid layout is active)
+    if ($('.carousel').length) {
+        $('.carousel').owlCarousel({
+            margin: 20,
+            loop: true,
+            autoplay: true,
+            autoplayTimeOut: 2000,
+            autoplayHoverPause: true,
+            responsive: {
+                0:{
+                    items: 1,
+                    nav: false
+                },
+                600:{
+                    items: 2,
+                    nav: false
+                },
+                1000:{
+                    items: 3,
+                    nav: false
+                }
             }
+        });
+    }
+
+    // certificate lightbox preview
+    $(document).on('click', '.cert-lightbox-trigger', function(e){
+        e.preventDefault();
+        var imgSrc = $(this).attr('href');
+        var title = $(this).data('title') || '';
+        $('#certLightboxImg').attr('src', imgSrc);
+        $('#certLightboxCaption').text(title);
+        $('#certLightbox').addClass('active').attr('aria-hidden', 'false');
+    });
+
+    $('#certLightboxClose, #certLightbox').on('click', function(e){
+        if (e.target === this || $(e.target).is('#certLightboxClose')) {
+            $('#certLightbox').removeClass('active').attr('aria-hidden', 'true');
+        }
+    });
+
+    $(document).on('keydown', function(e){
+        if (e.key === 'Escape') {
+            $('#certLightbox').removeClass('active').attr('aria-hidden', 'true');
         }
     });
 });
