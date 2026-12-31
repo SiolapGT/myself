@@ -480,11 +480,13 @@ section .title::after {
   white-space: nowrap;
 }
 .teams .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 28px;
 }
 .teams .project-card {
+  width: calc(33.333% - 19px);
   background: var(--dark-card);
   border: 1px solid var(--dark-border);
   border-radius: 12px;
@@ -596,14 +598,18 @@ section .title::after {
 
 @media (max-width: 1024px) {
   .teams .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 22px;
+  }
+  .teams .project-card {
+    width: calc(50% - 11px);
   }
 }
 @media (max-width: 650px) {
   .teams .projects-grid {
-    grid-template-columns: 1fr;
     gap: 20px;
+  }
+  .teams .project-card {
+    width: 100%;
   }
 }
 
